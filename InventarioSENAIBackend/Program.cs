@@ -14,6 +14,7 @@ builder.Services.AddScoped<ProdutoStorageRepository>();
 builder.Services.AddScoped<EmprestimoStorageRepository>();
 builder.Services.AddScoped<DevolucaoStorageRepository>();
 builder.Services.AddScoped<MovimentacaoStorageRepository>();
+builder.Services.AddScoped<ProfessorSalaStorageRepository>();
 
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
