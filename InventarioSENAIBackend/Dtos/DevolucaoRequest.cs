@@ -7,9 +7,11 @@ namespace InventarioSENAIBackend.Dtos
 
         public int IdUsuarioConferente { get; set; }
 
-        public int QuantidadeBoa { get; set; }
+        public decimal QuantidadeBoa { get; set; }
 
-        public int QuantidadeDanificada { get; set; }
+        public decimal QuantidadeDanificada { get; set; }
+
+        public decimal QuantidadeConsumida { get; set; }
 
         public bool ComponentesConferidos { get; set; }
 

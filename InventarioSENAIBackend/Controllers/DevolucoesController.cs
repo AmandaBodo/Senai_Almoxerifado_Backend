@@ -59,6 +59,7 @@ namespace InventarioSENAIBackend.Controllers
                     d.DataDevolucao,
                     d.QuantidadeBoa,
                     d.QuantidadeDanificada,
+                    d.QuantidadeConsumida,
                     d.ComponentesConferidos,
                     d.Observacoes,
                     DataPrevistaDevolucao =
@@ -98,6 +99,7 @@ namespace InventarioSENAIBackend.Controllers
                 devolucao.DataDevolucao,
                 devolucao.QuantidadeBoa,
                 devolucao.QuantidadeDanificada,
+                devolucao.QuantidadeConsumida,
                 devolucao.ComponentesConferidos,
                 devolucao.Observacoes,
                 DataPrevistaDevolucao =
@@ -116,23 +118,14 @@ namespace InventarioSENAIBackend.Controllers
             DevolucaoRequest request)
         {
             if (request.QuantidadeBoa < 0 ||
-                request.QuantidadeDanificada < 0)
+                request.QuantidadeDanificada < 0 ||
+                request.QuantidadeConsumida < 0)
             {
                 return BadRequest(new
                 {
                     mensagem = "As quantidades não podem ser negativas."
                 });
             }
-
-            int quantidadeDevolvida =
-                request.QuantidadeBoa +
-                request.QuantidadeDanificada;
-
-            if (quantidadeDevolvida <= 0)
-                return BadRequest(new
-                {
-                    mensagem = "Informe pelo menos um item devolvido."
-                });
 
             var emprestimo = await _emprestimoRepository.ObterPorIdAsync(
                 request.IdEmprestimo
@@ -150,26 +143,20 @@ namespace InventarioSENAIBackend.Controllers
                     mensagem = "Esse empréstimo já foi finalizado."
                 });
 
-            int quantidadePendente =
-                emprestimo.Quantidade - emprestimo.QuantidadeDevolvida;
-
-            if (quantidadeDevolvida > quantidadePendente)
-                return BadRequest(new
-                {
-                    mensagem = "A quantidade devolvida ultrapassa os itens pendentes.",
-                    quantidadePendente,
-                    quantidadeInformada = quantidadeDevolvida
-                });
-
             var usuario = await _usuarioRepository.ObterPorIdAsync(
                 request.IdUsuarioConferente
             );
 
-            if (usuario == null || usuario.Status != "Ativo")
+            if (usuario == null ||
+                usuario.Status != "Ativo" ||
+                (usuario.Perfil != "Professor" &&
+                 usuario.Perfil != "Administrador"))
+            {
                 return BadRequest(new
                 {
-                    mensagem = "Usuário conferente não encontrado ou inativo."
+                    mensagem = "Usuário conferente inválido ou sem permissão."
                 });
+            }
 
             var produto = await _produtoRepository.ObterPorIdAsync(
                 emprestimo.IdProduto
@@ -181,6 +168,39 @@ namespace InventarioSENAIBackend.Controllers
                     mensagem = "Produto associado ao empréstimo não encontrado."
                 });
 
+            if (produto.TipoControle == "Retornavel" &&
+                request.QuantidadeConsumida > 0)
+            {
+                return BadRequest(new
+                {
+                    mensagem = "Materiais retornáveis não podem ser registrados como consumidos."
+                });
+            }
+
+            decimal quantidadeDevolvida =
+                request.QuantidadeBoa +
+                request.QuantidadeDanificada;
+
+            decimal quantidadeProcessada =
+                quantidadeDevolvida +
+                request.QuantidadeConsumida;
+
+            if (quantidadeProcessada <= 0)
+                return BadRequest(new
+                {
+                    mensagem = "Informe uma quantidade devolvida ou consumida."
+                });
+
+            decimal quantidadePendente = emprestimo.QuantidadePendente;
+
+            if (quantidadeProcessada > quantidadePendente)
+                return BadRequest(new
+                {
+                    mensagem = "A quantidade informada ultrapassa os itens pendentes.",
+                    quantidadePendente,
+                    quantidadeInformada = quantidadeProcessada
+                });
+
             var devolucao = new Devolucao
             {
                 IdEmprestimo = request.IdEmprestimo,
@@ -188,21 +208,22 @@ namespace InventarioSENAIBackend.Controllers
                 DataDevolucao = DateTime.Now,
                 QuantidadeBoa = request.QuantidadeBoa,
                 QuantidadeDanificada = request.QuantidadeDanificada,
+                QuantidadeConsumida = request.QuantidadeConsumida,
                 ComponentesConferidos = request.ComponentesConferidos,
                 Observacoes = request.Observacoes
             };
 
-            // Atualização do estoque
             produto.QuantidadeDisponivel += request.QuantidadeBoa;
             produto.QuantidadeDanificada += request.QuantidadeDanificada;
+            produto.QuantidadeTotal -= request.QuantidadeConsumida;
+            produto.QuantidadeConsumida += request.QuantidadeConsumida;
 
             await _produtoRepository.AtualizarAsync(produto);
 
-            // Atualização do empréstimo
             emprestimo.QuantidadeDevolvida += quantidadeDevolvida;
+            emprestimo.QuantidadeConsumida += request.QuantidadeConsumida;
 
-            int quantidadeRestante =
-                emprestimo.Quantidade - emprestimo.QuantidadeDevolvida;
+            decimal quantidadeRestante = emprestimo.QuantidadePendente;
 
             emprestimo.Status = quantidadeRestante == 0
                 ? "Devolvido"
@@ -214,7 +235,6 @@ namespace InventarioSENAIBackend.Controllers
                 devolucao
             );
 
-            // Registro automático dos itens devolvidos em boas condições
             if (request.QuantidadeBoa > 0)
             {
                 var movimentacaoBoa = new Movimentacao
@@ -235,7 +255,6 @@ namespace InventarioSENAIBackend.Controllers
                 );
             }
 
-            // Registro automático dos itens devolvidos danificados
             if (request.QuantidadeDanificada > 0)
             {
                 var movimentacaoDanificada = new Movimentacao
@@ -256,6 +275,26 @@ namespace InventarioSENAIBackend.Controllers
                 );
             }
 
+            if (request.QuantidadeConsumida > 0)
+            {
+                var movimentacaoConsumida = new Movimentacao
+                {
+                    IdProduto = emprestimo.IdProduto,
+                    IdUsuario = request.IdUsuarioConferente,
+                    IdEmprestimo = emprestimo.IdEmprestimo,
+                    IdSalaOrigem = emprestimo.IdSalaDestino,
+                    IdSalaDestino = emprestimo.IdSalaDestino,
+                    TipoMovimentacao = "Consumo",
+                    Quantidade = request.QuantidadeConsumida,
+                    DataMovimentacao = DateTime.Now,
+                    Descricao = "Material consumido durante o empréstimo."
+                };
+
+                await _movimentacaoRepository.AdicionarAsync(
+                    movimentacaoConsumida
+                );
+            }
+
             return CreatedAtAction(
                 nameof(GetDevolucao),
                 new { id = novaDevolucao.IdDevolucao },
@@ -267,10 +306,12 @@ namespace InventarioSENAIBackend.Controllers
                     novaDevolucao.DataDevolucao,
                     novaDevolucao.QuantidadeBoa,
                     novaDevolucao.QuantidadeDanificada,
+                    QuantidadeConsumidaNaDevolucao = novaDevolucao.QuantidadeConsumida,
                     novaDevolucao.ComponentesConferidos,
                     novaDevolucao.Observacoes,
                     QuantidadeTotalEmprestada = emprestimo.Quantidade,
                     QuantidadeDevolvida = emprestimo.QuantidadeDevolvida,
+                    QuantidadeConsumidaNoEmprestimo = emprestimo.QuantidadeConsumida,
                     QuantidadePendente = quantidadeRestante,
                     StatusEmprestimo = emprestimo.Status,
                     SituacaoPrazo = VerificarPrazo(

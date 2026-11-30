@@ -11,11 +11,19 @@ namespace InventarioSENAIBackend.Models
 
         public string Categoria { get; set; } = string.Empty;
 
-        public int QuantidadeTotal { get; set; }
+        public decimal QuantidadeTotal { get; set; }
 
-        public int QuantidadeDisponivel { get; set; }
+        public decimal QuantidadeDisponivel { get; set; }
 
-        public int QuantidadeDanificada { get; set; }
+        public decimal QuantidadeDanificada { get; set; }
+
+        public decimal QuantidadeConsumida { get; set; }
+
+        public decimal EstoqueMinimo { get; set; }
+
+        public string TipoControle { get; set; } = "Retornavel";
+
+        public string UnidadeMedida { get; set; } = "Unidade";
 
         public string EstadoConservacao { get; set; } = string.Empty;
 

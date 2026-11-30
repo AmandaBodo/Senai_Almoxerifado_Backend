@@ -1,3 +1,4 @@
+
 namespace InventarioSENAIBackend.Dtos
 {
     public class ProdutoRequest
@@ -10,9 +11,15 @@ namespace InventarioSENAIBackend.Dtos
 
         public string Categoria { get; set; } = string.Empty;
 
-        public int QuantidadeTotal { get; set; }
+        public decimal QuantidadeTotal { get; set; }
 
-        public int QuantidadeDisponivel { get; set; }
+        public decimal QuantidadeDisponivel { get; set; }
+
+        public decimal EstoqueMinimo { get; set; }
+
+        public string TipoControle { get; set; } = "Retornavel";
+
+        public string UnidadeMedida { get; set; } = "Unidade";
 
         public string EstadoConservacao { get; set; } = string.Empty;
 

@@ -116,6 +116,13 @@ namespace InventarioSENAIBackend.Controllers
                     mensagem = "Usuário não encontrado ou inativo."
                 });
 
+            if (usuario.Perfil != "Aluno" &&
+                usuario.Perfil != "Professor")
+                return StatusCode(403, new
+                {
+                    mensagem = "Este perfil não tem permissão para realizar empréstimos."
+                });
+
             var produto = await _produtoRepository.ObterPorIdAsync(
                 request.IdProduto
             );
@@ -124,6 +131,20 @@ namespace InventarioSENAIBackend.Controllers
                 return BadRequest(new
                 {
                     mensagem = "Produto não encontrado."
+                });
+
+            if (produto.TipoControle != "Consumivel" &&
+                produto.TipoControle != "Retornavel")
+                return BadRequest(new
+                {
+                    mensagem = "Tipo de controle do produto inválido."
+                });
+
+            if (produto.TipoControle == "Retornavel" &&
+                request.Quantidade != Math.Truncate(request.Quantidade))
+                return BadRequest(new
+                {
+                    mensagem = "Materiais retornáveis aceitam apenas quantidades inteiras."
                 });
 
             if (produto.QuantidadeDisponivel < request.Quantidade)
@@ -154,6 +175,7 @@ namespace InventarioSENAIBackend.Controllers
                 IdSalaDestino = request.IdSalaDestino,
                 Quantidade = request.Quantidade,
                 QuantidadeDevolvida = 0,
+                QuantidadeConsumida = 0,
                 DataEmprestimo = DateTime.Now,
                 DataPrevistaDevolucao = request.DataPrevistaDevolucao,
                 Status = "Ativo"
@@ -167,7 +189,6 @@ namespace InventarioSENAIBackend.Controllers
                 emprestimo
             );
 
-            // Registro automático da movimentação
             var movimentacao = new Movimentacao
             {
                 IdProduto = novoEmprestimo.IdProduto,

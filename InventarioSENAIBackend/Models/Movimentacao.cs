@@ -1,3 +1,4 @@
+
 namespace InventarioSENAIBackend.Models
 {
     public class Movimentacao
@@ -16,7 +17,7 @@ namespace InventarioSENAIBackend.Models
 
         public string TipoMovimentacao { get; set; } = string.Empty;
 
-        public int Quantidade { get; set; }
+        public decimal Quantidade { get; set; }
 
         public DateTime DataMovimentacao { get; set; }
 

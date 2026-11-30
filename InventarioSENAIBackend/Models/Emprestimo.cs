@@ -13,12 +13,14 @@ namespace InventarioSENAIBackend.Models
 
         public int IdSalaDestino { get; set; }
 
-        public int Quantidade { get; set; }
+        public decimal Quantidade { get; set; }
 
-        public int QuantidadeDevolvida { get; set; }
+        public decimal QuantidadeDevolvida { get; set; }
 
-        public int QuantidadePendente =>
-            Quantidade - QuantidadeDevolvida;
+        public decimal QuantidadeConsumida { get; set; }
+
+        public decimal QuantidadePendente =>
+            Quantidade - QuantidadeDevolvida - QuantidadeConsumida;
 
         public DateTime DataEmprestimo { get; set; }
 

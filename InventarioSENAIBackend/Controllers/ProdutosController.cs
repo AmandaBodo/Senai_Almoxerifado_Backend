@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using InventarioSENAIBackend.Models;
 using InventarioSENAIBackend.Repository;
@@ -30,8 +29,6 @@ namespace InventarioSENAIBackend.Controllers
             _movimentacaoRepository = movimentacaoRepository;
         }
 
-        // LISTAR TODOS OS PRODUTOS
-
         [HttpGet]
         public async Task<IActionResult> GetProdutos()
         {
@@ -48,8 +45,6 @@ namespace InventarioSENAIBackend.Controllers
             return Ok(produtos);
         }
 
-        // BUSCAR PRODUTO POR ID
-
         [HttpGet("{id}")]
         public async Task<IActionResult> GetProduto(int id)
         {
@@ -65,8 +60,6 @@ namespace InventarioSENAIBackend.Controllers
             return Ok(produto);
         }
 
-        // LISTAR PRODUTOS COM ESTOQUE BAIXO
-
         [HttpGet("estoque-baixo")]
         public async Task<IActionResult> GetEstoqueBaixo()
         {
@@ -74,7 +67,7 @@ namespace InventarioSENAIBackend.Controllers
             var salas = await _salaRepository.ObterTodasAsync();
 
             var resultado = produtos
-                .Where(p => p.QuantidadeDisponivel < 5)
+                .Where(p => p.QuantidadeDisponivel < p.EstoqueMinimo)
                 .Select(p => new
                 {
                     p.IdProduto,
@@ -83,6 +76,9 @@ namespace InventarioSENAIBackend.Controllers
                     p.QuantidadeTotal,
                     p.QuantidadeDisponivel,
                     p.QuantidadeDanificada,
+                    p.EstoqueMinimo,
+                    p.TipoControle,
+                    p.UnidadeMedida,
                     p.CodigoQR,
                     Sala = salas.FirstOrDefault(
                         s => s.IdSala == p.IdSala
@@ -91,8 +87,6 @@ namespace InventarioSENAIBackend.Controllers
 
             return Ok(resultado);
         }
-
-        // CADASTRAR PRODUTO
 
         [HttpPost]
         public async Task<IActionResult> PostProduto(ProdutoRequest dados)
@@ -115,19 +109,6 @@ namespace InventarioSENAIBackend.Controllers
                 return BadRequest("Usuário inativo não pode cadastrar produtos.");
             }
 
-            // Alunos não podem cadastrar produtos.
-
-            if (string.Equals(
-                usuario.Perfil,
-                "Aluno",
-                StringComparison.OrdinalIgnoreCase))
-            {
-                return StatusCode(403,
-                    "Usuários com perfil Aluno não podem cadastrar produtos.");
-            }
-
-            // Somente professores e administradores podem cadastrar.
-
             bool perfilPermitido =
                 string.Equals(usuario.Perfil, "Professor",
                     StringComparison.OrdinalIgnoreCase) ||
@@ -135,8 +116,16 @@ namespace InventarioSENAIBackend.Controllers
                     StringComparison.OrdinalIgnoreCase);
 
             if (!perfilPermitido)
+            {
                 return StatusCode(403,
-                    "Perfil sem permissão para cadastrar produtos.");
+                    "Somente professores e administradores podem cadastrar produtos.");
+            }
+
+            if (string.IsNullOrWhiteSpace(dados.Nome) ||
+                string.IsNullOrWhiteSpace(dados.Categoria))
+            {
+                return BadRequest("Nome e categoria são obrigatórios.");
+            }
 
             if (string.IsNullOrWhiteSpace(dados.CodigoSala))
                 return BadRequest("O código da sala é obrigatório.");
@@ -154,9 +143,10 @@ namespace InventarioSENAIBackend.Controllers
             if (sala == null)
                 return BadRequest("A sala informada não existe.");
 
-            if (dados.QuantidadeTotal < 0 ||
+            if (dados.QuantidadeTotal <= 0 ||
                 dados.QuantidadeDisponivel < 0 ||
-                dados.QuantidadeDisponivel > dados.QuantidadeTotal)
+                dados.QuantidadeDisponivel > dados.QuantidadeTotal ||
+                dados.EstoqueMinimo < 0)
             {
                 return BadRequest("As quantidades informadas são inválidas.");
             }
@@ -164,29 +154,47 @@ namespace InventarioSENAIBackend.Controllers
             if (string.IsNullOrWhiteSpace(dados.CodigoQR))
                 return BadRequest("O código QR é obrigatório.");
 
+            if (string.IsNullOrWhiteSpace(dados.TipoControle) ||
+                (!string.Equals(dados.TipoControle, "Retornavel",
+                    StringComparison.OrdinalIgnoreCase) &&
+                 !string.Equals(dados.TipoControle, "Consumivel",
+                    StringComparison.OrdinalIgnoreCase)))
+            {
+                return BadRequest("Tipo de controle inválido. Use Retornavel ou Consumivel.");
+            }
+
+            if (string.IsNullOrWhiteSpace(dados.UnidadeMedida))
+                return BadRequest("A unidade de medida é obrigatória.");
+
             var produtos = await _repository.ObterTodosAsync();
 
-            if (produtos.Any(p => p.CodigoQR == dados.CodigoQR))
+            if (produtos.Any(p =>
+                string.Equals(p.CodigoQR, dados.CodigoQR.Trim(),
+                    StringComparison.OrdinalIgnoreCase)))
+            {
                 return BadRequest("Já existe um produto com esse código QR.");
+            }
 
             var produto = new Produto
             {
-                Nome = dados.Nome,
+                Nome = dados.Nome.Trim(),
                 Descricao = dados.Descricao,
-                Categoria = dados.Categoria,
+                Categoria = dados.Categoria.Trim(),
                 QuantidadeTotal = dados.QuantidadeTotal,
                 QuantidadeDisponivel = dados.QuantidadeDisponivel,
                 QuantidadeDanificada = 0,
+                QuantidadeConsumida = 0,
+                EstoqueMinimo = dados.EstoqueMinimo,
+                TipoControle = dados.TipoControle.Trim(),
+                UnidadeMedida = dados.UnidadeMedida.Trim(),
                 EstadoConservacao = dados.EstadoConservacao,
-                CodigoQR = dados.CodigoQR,
+                CodigoQR = dados.CodigoQR.Trim(),
                 IdSala = sala.IdSala,
                 DataCadastro = DateTime.Now,
                 Sala = null
             };
 
             var novoProduto = await _repository.AdicionarAsync(produto);
-
-            // Registrar entrada inicial automaticamente.
 
             var movimentacao = new Movimentacao
             {
@@ -212,13 +220,41 @@ namespace InventarioSENAIBackend.Controllers
             );
         }
 
-        // EDITAR PRODUTO
-
         [HttpPut("{id}")]
         public async Task<IActionResult> PutProduto(
             int id,
             ProdutoRequest dados)
         {
+            if (dados.IdUsuario <= 0)
+                return BadRequest("O ID do usuário é obrigatório.");
+
+            var usuario = await _usuarioRepository.ObterPorIdAsync(
+                dados.IdUsuario
+            );
+
+            if (usuario == null)
+                return BadRequest("Usuário não encontrado.");
+
+            if (!string.Equals(
+                usuario.Status,
+                "Ativo",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                return BadRequest("Usuário inativo não pode editar produtos.");
+            }
+
+            bool perfilPermitido =
+                string.Equals(usuario.Perfil, "Professor",
+                    StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(usuario.Perfil, "Administrador",
+                    StringComparison.OrdinalIgnoreCase);
+
+            if (!perfilPermitido)
+            {
+                return StatusCode(403,
+                    "Somente professores e administradores podem editar produtos.");
+            }
+
             var produto = await _repository.ObterPorIdAsync(id);
 
             if (produto == null)
@@ -240,8 +276,16 @@ namespace InventarioSENAIBackend.Controllers
             if (sala == null)
                 return BadRequest("A sala informada não existe.");
 
+            if (string.IsNullOrWhiteSpace(dados.Nome) ||
+                string.IsNullOrWhiteSpace(dados.Categoria))
+            {
+                return BadRequest("Nome e categoria são obrigatórios.");
+            }
+
             if (dados.QuantidadeTotal < 0 ||
-                dados.QuantidadeDisponivel < 0)
+                dados.QuantidadeDisponivel < 0 ||
+                dados.EstoqueMinimo < 0 ||
+                dados.QuantidadeDisponivel > dados.QuantidadeTotal)
             {
                 return BadRequest("As quantidades informadas são inválidas.");
             }
@@ -249,10 +293,23 @@ namespace InventarioSENAIBackend.Controllers
             if (string.IsNullOrWhiteSpace(dados.CodigoQR))
                 return BadRequest("O código QR é obrigatório.");
 
+            if (string.IsNullOrWhiteSpace(dados.TipoControle) ||
+                (!string.Equals(dados.TipoControle, "Retornavel",
+                    StringComparison.OrdinalIgnoreCase) &&
+                 !string.Equals(dados.TipoControle, "Consumivel",
+                    StringComparison.OrdinalIgnoreCase)))
+            {
+                return BadRequest("Tipo de controle inválido.");
+            }
+
+            if (string.IsNullOrWhiteSpace(dados.UnidadeMedida))
+                return BadRequest("A unidade de medida é obrigatória.");
+
             var produtos = await _repository.ObterTodosAsync();
 
             if (produtos.Any(p =>
-                p.CodigoQR == dados.CodigoQR &&
+                string.Equals(p.CodigoQR, dados.CodigoQR.Trim(),
+                    StringComparison.OrdinalIgnoreCase) &&
                 p.IdProduto != id))
             {
                 return BadRequest(
@@ -260,21 +317,39 @@ namespace InventarioSENAIBackend.Controllers
                 );
             }
 
+            if (!string.Equals(produto.TipoControle, dados.TipoControle,
+                StringComparison.OrdinalIgnoreCase))
+            {
+                var emprestimosAtivos = await _emprestimoRepository.ObterTodosAsync();
+
+                if (emprestimosAtivos.Any(e =>
+                    e.IdProduto == id &&
+                    e.Status == "Ativo" &&
+                    e.QuantidadePendente > 0))
+                {
+                    return BadRequest(
+                        "Não é possível alterar o tipo de controle enquanto existem empréstimos ativos."
+                    );
+                }
+            }
+
             var emprestimos = await _emprestimoRepository.ObterTodosAsync();
 
-            int quantidadeEmprestada = emprestimos
+            decimal quantidadeEmprestada = emprestimos
                 .Where(e =>
                     e.IdProduto == id &&
                     e.Status == "Ativo")
-                .Sum(e => e.Quantidade - e.QuantidadeDevolvida);
+                .Sum(e =>
+                    e.Quantidade -
+                    e.QuantidadeDevolvida -
+                    e.QuantidadeConsumida);
 
-            int quantidadeOcupada =
+            decimal quantidadeOcupada =
                 dados.QuantidadeDisponivel +
                 produto.QuantidadeDanificada +
                 quantidadeEmprestada;
 
-            if (dados.QuantidadeDisponivel > dados.QuantidadeTotal ||
-                dados.QuantidadeTotal < quantidadeOcupada)
+            if (dados.QuantidadeTotal < quantidadeOcupada)
             {
                 return BadRequest(new
                 {
@@ -286,21 +361,22 @@ namespace InventarioSENAIBackend.Controllers
                 });
             }
 
-            produto.Nome = dados.Nome;
+            produto.Nome = dados.Nome.Trim();
             produto.Descricao = dados.Descricao;
-            produto.Categoria = dados.Categoria;
+            produto.Categoria = dados.Categoria.Trim();
             produto.QuantidadeTotal = dados.QuantidadeTotal;
             produto.QuantidadeDisponivel = dados.QuantidadeDisponivel;
+            produto.EstoqueMinimo = dados.EstoqueMinimo;
+            produto.TipoControle = dados.TipoControle.Trim();
+            produto.UnidadeMedida = dados.UnidadeMedida.Trim();
             produto.EstadoConservacao = dados.EstadoConservacao;
-            produto.CodigoQR = dados.CodigoQR;
+            produto.CodigoQR = dados.CodigoQR.Trim();
             produto.IdSala = sala.IdSala;
 
             await _repository.AtualizarAsync(produto);
 
             return NoContent();
         }
-
-        // REGISTRAR ENTRADA ADICIONAL
 
         [HttpPost("{id}/entrada")]
         public async Task<IActionResult> RegistrarEntrada(

@@ -16,5 +16,23 @@
     "SenhaHash": "$2a$11$88VukS8TnpcT8oeNkqoqn.L1rKjJUTEnNZ/6uPptTm6r8nuY/PD4G",
     "Perfil": "Aluno",
     "Status": "Inativo"
+  },
+  {
+    "IdUsuario": 3,
+    "Nome": "Carlos",
+    "Matricula": "1170",
+    "Email": "Carlos@professor.com",
+    "SenhaHash": "$2a$11$0YVv2iR36cARcbVXF4MGp.WBXUf3VRamzCMR9qIv3Bt778bThmHJy",
+    "Perfil": "Professor",
+    "Status": "Ativo"
+  },
+  {
+    "IdUsuario": 4,
+    "Nome": "Araujo",
+    "Matricula": "1480",
+    "Email": "Araujo@professor.com",
+    "SenhaHash": "$2a$11$UB8lwF86vyyxVwZBL7zn0.Ut6aFIItuQS0hyJ0uIHZlutgaOSwofO",
+    "Perfil": "Administrador",
+    "Status": "Ativo"
   }
 ]

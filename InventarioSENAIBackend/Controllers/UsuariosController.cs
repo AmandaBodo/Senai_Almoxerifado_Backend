@@ -1,6 +1,8 @@
+
 using Microsoft.AspNetCore.Mvc;
 using InventarioSENAIBackend.Models;
 using InventarioSENAIBackend.Repository;
+using InventarioSENAIBackend.Dtos;
 
 namespace InventarioSENAIBackend.Controllers
 {
@@ -89,9 +91,11 @@ namespace InventarioSENAIBackend.Controllers
             usuario.IdUsuario = 0;
             usuario.Matricula = usuario.Matricula.Trim();
             usuario.Email = usuario.Email.Trim();
+
             usuario.SenhaHash = BCrypt.Net.BCrypt.HashPassword(
                 usuario.SenhaHash
             );
+
             usuario.Status = "Ativo";
 
             var novoUsuario = await _repository.AdicionarAsync(usuario);
@@ -109,6 +113,50 @@ namespace InventarioSENAIBackend.Controllers
                     novoUsuario.Status
                 }
             );
+        }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> Login(LoginRequest dados)
+        {
+            if (string.IsNullOrWhiteSpace(dados.Matricula) ||
+                string.IsNullOrWhiteSpace(dados.Senha))
+            {
+                return BadRequest("Preencha a matrícula e a senha.");
+            }
+
+            var usuarios = await _repository.ObterTodosAsync();
+
+            var usuario = usuarios.FirstOrDefault(u =>
+                string.Equals(
+                    u.Matricula.Trim(),
+                    dados.Matricula.Trim(),
+                    StringComparison.OrdinalIgnoreCase
+                )
+            );
+
+            if (usuario == null)
+                return Unauthorized("Matrícula ou senha incorreta.");
+
+            if (usuario.Status != "Ativo")
+                return Unauthorized("Usuário inativo.");
+
+            bool senhaValida = BCrypt.Net.BCrypt.Verify(
+                dados.Senha,
+                usuario.SenhaHash
+            );
+
+            if (!senhaValida)
+                return Unauthorized("Matrícula ou senha incorreta.");
+
+            return Ok(new
+            {
+                usuario.IdUsuario,
+                usuario.Nome,
+                usuario.Matricula,
+                usuario.Email,
+                usuario.Perfil,
+                usuario.Status
+            });
         }
 
         [HttpPut("{id}")]
