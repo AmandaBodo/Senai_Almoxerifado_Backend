@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using InventarioSENAIBackend.Models;
 using InventarioSENAIBackend.Dtos;
@@ -147,16 +146,38 @@ namespace InventarioSENAIBackend.Controllers
                 request.IdUsuarioConferente
             );
 
-            if (usuario == null ||
-                usuario.Status != "Ativo" ||
-                (usuario.Perfil != "Professor" &&
-                 usuario.Perfil != "Administrador"))
+            if (usuario == null)
+                return BadRequest(new
+                {
+                    mensagem = "Usuário conferente não encontrado."
+                });
+
+            if (!string.Equals(
+                usuario.Status,
+                "Ativo",
+                StringComparison.OrdinalIgnoreCase))
             {
                 return BadRequest(new
                 {
-                    mensagem = "Usuário conferente inválido ou sem permissão."
+                    mensagem = "Usuário inativo não pode realizar devoluções."
                 });
             }
+
+            bool perfilPermitido =
+                string.Equals(
+                    usuario.Perfil,
+                    "Professor",
+                    StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(
+                    usuario.Perfil,
+                    "Administrador",
+                    StringComparison.OrdinalIgnoreCase);
+
+            if (!perfilPermitido)
+                return StatusCode(403, new
+                {
+                    mensagem = "Somente professores e administradores podem registrar devoluções."
+                });
 
             var produto = await _produtoRepository.ObterPorIdAsync(
                 emprestimo.IdProduto

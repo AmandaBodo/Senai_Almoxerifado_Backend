@@ -202,5 +202,39 @@
     "Emprestimo": null,
     "SalaOrigem": null,
     "SalaDestino": null
+  },
+  {
+    "IdMovimentacao": 13,
+    "IdProduto": 5,
+    "IdUsuario": 3,
+    "IdEmprestimo": 6,
+    "IdSalaOrigem": 1,
+    "IdSalaDestino": 2,
+    "TipoMovimentacao": "Devolucao",
+    "Quantidade": 1,
+    "DataMovimentacao": "2026-11-30T18:56:53.4972652-03:00",
+    "Descricao": "Devolu\u00E7\u00E3o de itens em boas condi\u00E7\u00F5es.",
+    "Produto": null,
+    "Usuario": null,
+    "Emprestimo": null,
+    "SalaOrigem": null,
+    "SalaDestino": null
+  },
+  {
+    "IdMovimentacao": 14,
+    "IdProduto": 1,
+    "IdUsuario": 4,
+    "IdEmprestimo": 2,
+    "IdSalaOrigem": 1,
+    "IdSalaDestino": 1,
+    "TipoMovimentacao": "Devolucao",
+    "Quantidade": 1,
+    "DataMovimentacao": "2026-11-30T18:57:31.8580657-03:00",
+    "Descricao": "Devolu\u00E7\u00E3o de itens em boas condi\u00E7\u00F5es.",
+    "Produto": null,
+    "Usuario": null,
+    "Emprestimo": null,
+    "SalaOrigem": null,
+    "SalaDestino": null
   }
 ]
