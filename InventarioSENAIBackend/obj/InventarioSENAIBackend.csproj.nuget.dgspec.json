@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Usuario\\OneDrive\\Documentos\\GitHub\\Senai_Almoxerifado_Backend\\InventarioSENAIBackend\\InventarioSENAIBackend.csproj": {}
+    "C:\\Users\\ds02\\Documents\\GitHub\\Senai_Almoxerifado_Backend\\InventarioSENAIBackend\\InventarioSENAIBackend.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Usuario\\OneDrive\\Documentos\\GitHub\\Senai_Almoxerifado_Backend\\InventarioSENAIBackend\\InventarioSENAIBackend.csproj": {
+    "C:\\Users\\ds02\\Documents\\GitHub\\Senai_Almoxerifado_Backend\\InventarioSENAIBackend\\InventarioSENAIBackend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Usuario\\OneDrive\\Documentos\\GitHub\\Senai_Almoxerifado_Backend\\InventarioSENAIBackend\\InventarioSENAIBackend.csproj",
+        "projectUniqueName": "C:\\Users\\ds02\\Documents\\GitHub\\Senai_Almoxerifado_Backend\\InventarioSENAIBackend\\InventarioSENAIBackend.csproj",
         "projectName": "InventarioSENAIBackend",
-        "projectPath": "C:\\Users\\Usuario\\OneDrive\\Documentos\\GitHub\\Senai_Almoxerifado_Backend\\InventarioSENAIBackend\\InventarioSENAIBackend.csproj",
-        "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Usuario\\OneDrive\\Documentos\\GitHub\\Senai_Almoxerifado_Backend\\InventarioSENAIBackend\\obj\\",
+        "projectPath": "C:\\Users\\ds02\\Documents\\GitHub\\Senai_Almoxerifado_Backend\\InventarioSENAIBackend\\InventarioSENAIBackend.csproj",
+        "packagesPath": "C:\\Users\\ds02\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ds02\\Documents\\GitHub\\Senai_Almoxerifado_Backend\\InventarioSENAIBackend\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Usuario\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\ds02\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InventarioSENAIBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+840ad714d4903455f395eee1cede8c58832824cb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+333b34d94a17fb9c6e6839852bf118b528183c02")]
 [assembly: System.Reflection.AssemblyProductAttribute("InventarioSENAIBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InventarioSENAIBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
