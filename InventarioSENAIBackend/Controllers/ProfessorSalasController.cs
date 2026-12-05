@@ -97,7 +97,7 @@ namespace InventarioSENAIBackend.Controllers
 
             var sala = await _salaRepository.ObterPorIdAsync(request.IdSala);
 
-            if (sala == null || sala.Status != "Ativo")
+            if (sala == null || sala.Status != "Ativa")
                 return BadRequest(new
                 {
                     mensagem = "Sala não encontrada ou inativa."

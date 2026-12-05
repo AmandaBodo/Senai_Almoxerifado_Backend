@@ -12,6 +12,6 @@ namespace InventarioSENAIBackend.Models
 
         public string Localizacao { get; set; } = string.Empty;
 
-        public string Status { get; set; } = "Ativo";
+        public string Status { get; set; } = "Ativa";
     }
 }

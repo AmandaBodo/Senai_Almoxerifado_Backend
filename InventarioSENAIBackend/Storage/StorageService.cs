@@ -1,4 +1,3 @@
-
 using System.Text.Json;
 
 namespace InventarioSENAIBackend.Storage
@@ -32,6 +31,9 @@ namespace InventarioSENAIBackend.Storage
                 return new List<T>();
 
             string json = await File.ReadAllTextAsync(caminho);
+
+            if (string.IsNullOrWhiteSpace(json))
+                return new List<T>();
 
             return JsonSerializer.Deserialize<List<T>>(
                 json,

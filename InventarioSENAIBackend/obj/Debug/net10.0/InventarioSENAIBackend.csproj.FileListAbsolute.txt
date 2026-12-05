@@ -42,12 +42,14 @@ C:\Users\ds02\Documents\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend
 C:\Users\ds02\Documents\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\produtos.json
 C:\Users\ds02\Documents\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\salas.json
 C:\Users\ds02\Documents\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\usuarios.json
+C:\Users\ds02\Documents\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\professores_salas.json
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\appsettings.Development.json
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\appsettings.json
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\devolucoes.json
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\emprestimos.json
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\movimentacoes.json
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\produtos.json
+C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\professores_salas.json
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\salas.json
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\usuarios.json
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\InventarioSENAIBackend.staticwebassets.endpoints.json
@@ -86,5 +88,3 @@ C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\Inventari
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\obj\Debug\net10.0\InventarioSENAIBackend.pdb
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\obj\Debug\net10.0\InventarioSENAIBackend.genruntimeconfig.cache
 C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\obj\Debug\net10.0\ref\InventarioSENAIBackend.dll
-C:\Users\Usuario\OneDrive\Documentos\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\professores_salas.json
-C:\Users\ds02\Documents\GitHub\Senai_Almoxerifado_Backend\InventarioSENAIBackend\bin\Debug\net10.0\Storage\Data\professores_salas.json
