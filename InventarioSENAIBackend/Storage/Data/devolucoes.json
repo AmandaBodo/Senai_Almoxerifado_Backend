@@ -258,5 +258,18 @@
     "Observacoes": "string",
     "Emprestimo": null,
     "UsuarioConferente": null
+  },
+  {
+    "IdDevolucao": 21,
+    "IdEmprestimo": 23,
+    "IdUsuarioConferente": 4,
+    "DataDevolucao": "2026-12-07T16:50:52.4322053-03:00",
+    "QuantidadeBoa": 20,
+    "QuantidadeDanificada": 0,
+    "QuantidadeConsumida": 0,
+    "ComponentesConferidos": true,
+    "Observacoes": "",
+    "Emprestimo": null,
+    "UsuarioConferente": null
   }
 ]

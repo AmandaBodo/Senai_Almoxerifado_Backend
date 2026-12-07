@@ -394,5 +394,41 @@
     "Produto": null,
     "SalaOrigem": null,
     "SalaDestino": null
+  },
+  {
+    "IdEmprestimo": 23,
+    "IdUsuario": 1,
+    "IdProduto": 11,
+    "IdSalaOrigem": 1,
+    "IdSalaDestino": 2,
+    "Quantidade": 20,
+    "QuantidadeDevolvida": 20,
+    "QuantidadeConsumida": 0,
+    "QuantidadePendente": 0,
+    "DataEmprestimo": "2026-12-07T16:50:01.5575088-03:00",
+    "DataPrevistaDevolucao": "2026-12-12T19:44:33.161Z",
+    "Status": "Devolvido",
+    "Usuario": null,
+    "Produto": null,
+    "SalaOrigem": null,
+    "SalaDestino": null
+  },
+  {
+    "IdEmprestimo": 24,
+    "IdUsuario": 3,
+    "IdProduto": 9,
+    "IdSalaOrigem": 1,
+    "IdSalaDestino": 3,
+    "Quantidade": 2,
+    "QuantidadeDevolvida": 0,
+    "QuantidadeConsumida": 0,
+    "QuantidadePendente": 2,
+    "DataEmprestimo": "2026-12-07T18:11:38.9439898-03:00",
+    "DataPrevistaDevolucao": "2026-12-08T23:59:59",
+    "Status": "Ativo",
+    "Usuario": null,
+    "Produto": null,
+    "SalaOrigem": null,
+    "SalaDestino": null
   }
 ]

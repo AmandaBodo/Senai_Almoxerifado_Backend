@@ -34,5 +34,14 @@
     "SenhaHash": "$2a$11$UB8lwF86vyyxVwZBL7zn0.Ut6aFIItuQS0hyJ0uIHZlutgaOSwofO",
     "Perfil": "Administrador",
     "Status": "Ativo"
+  },
+  {
+    "IdUsuario": 5,
+    "Nome": "Julia Gotardi",
+    "Matricula": "1234",
+    "Email": "julia@senai.com",
+    "SenhaHash": "$2a$11$GVVzmIgiRTgPWdSRrj0bPeSMPslU7SZayZi41Y3uRImzqLWcsy1vy",
+    "Perfil": "Professor",
+    "Status": "Ativo"
   }
 ]

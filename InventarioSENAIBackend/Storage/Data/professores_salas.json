@@ -5,5 +5,12 @@
     "IdSala": 1,
     "EhResponsavelPrincipal": true,
     "DataVinculo": "2026-12-05T17:02:56.0776248-03:00"
+  },
+  {
+    "IdProfessorSala": 2,
+    "IdUsuario": 5,
+    "IdSala": 1,
+    "EhResponsavelPrincipal": false,
+    "DataVinculo": "2026-12-07T17:27:38.9676485-03:00"
   }
 ]
