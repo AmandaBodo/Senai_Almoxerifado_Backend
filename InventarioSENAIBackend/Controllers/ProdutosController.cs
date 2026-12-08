@@ -67,7 +67,7 @@ namespace InventarioSENAIBackend.Controllers
             var salas = await _salaRepository.ObterTodasAsync();
 
             var resultado = produtos
-                .Where(p => p.QuantidadeDisponivel < p.EstoqueMinimo)
+                .Where(p => p.QuantidadeDisponivel <= p.EstoqueMinimo)
                 .Select(p => new
                 {
                     p.IdProduto,

@@ -14,5 +14,37 @@
     "Descricao": "Sala de desenvolvimento de sistemas",
     "Localizacao": "A4",
     "Status": "Ativa"
+  },
+  {
+    "IdSala": 3,
+    "NomeSala": "Laborat\u00F3rio de inform\u00E1tica",
+    "CodigoSala": "003",
+    "Descricao": "Sla",
+    "Localizacao": "A5",
+    "Status": "Ativa"
+  },
+  {
+    "IdSala": 4,
+    "NomeSala": "Banheiro",
+    "CodigoSala": "008",
+    "Descricao": "Ywueue",
+    "Localizacao": "B4",
+    "Status": "Ativa"
+  },
+  {
+    "IdSala": 5,
+    "NomeSala": "Teste",
+    "CodigoSala": "009",
+    "Descricao": "Hajash",
+    "Localizacao": "D4",
+    "Status": "Ativa"
+  },
+  {
+    "IdSala": 6,
+    "NomeSala": "El\u00E9trica",
+    "CodigoSala": "007",
+    "Descricao": "",
+    "Localizacao": "A10",
+    "Status": "Ativa"
   }
 ]

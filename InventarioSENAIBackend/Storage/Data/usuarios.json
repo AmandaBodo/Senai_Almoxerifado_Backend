@@ -40,7 +40,16 @@
     "Nome": "Julia Gotardi",
     "Matricula": "1234",
     "Email": "julia@senai.com",
-    "SenhaHash": "$2a$11$GVVzmIgiRTgPWdSRrj0bPeSMPslU7SZayZi41Y3uRImzqLWcsy1vy",
+    "SenhaHash": "$2a$11$9vjVd1D3NLV1AF9iHahF..s8LWtvgGn8xJj1pqb4UYc7yA9fUDmd6",
+    "Perfil": "Professor",
+    "Status": "Ativo"
+  },
+  {
+    "IdUsuario": 6,
+    "Nome": "Marco Aur\u00E9lio",
+    "Matricula": "0987",
+    "Email": "marco@professor.com",
+    "SenhaHash": "$2a$11$ycs9iFKeOnIHKLX4PdDptubKAS9au0VRg98QFYeDLCK5Wy/.k.c6.",
     "Perfil": "Professor",
     "Status": "Ativo"
   }

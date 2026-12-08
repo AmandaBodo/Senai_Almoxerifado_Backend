@@ -38,5 +38,13 @@
     "Descricao": "Hajash",
     "Localizacao": "D4",
     "Status": "Ativa"
+  },
+  {
+    "IdSala": 6,
+    "NomeSala": "El\u00E9trica",
+    "CodigoSala": "007",
+    "Descricao": "",
+    "Localizacao": "A10",
+    "Status": "Ativa"
   }
 ]

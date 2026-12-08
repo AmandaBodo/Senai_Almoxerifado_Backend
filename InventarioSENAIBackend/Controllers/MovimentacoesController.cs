@@ -173,8 +173,24 @@ namespace InventarioSENAIBackend.Controllers
                     mensagem = "Usuário não encontrado."
                 });
 
-            var movimentacoes =
-                await _movimentacaoRepository.ObterPorUsuarioAsync(id);
+            var emprestimos =
+                await _emprestimoRepository.ObterTodosAsync();
+
+            var idsEmprestimos = emprestimos
+                .Where(e => e.IdUsuario == id)
+                .Select(e => e.IdEmprestimo)
+                .ToHashSet();
+
+            var todasMovimentacoes =
+                await _movimentacaoRepository.ObterTodasAsync();
+
+            var movimentacoes = todasMovimentacoes
+                .Where(m =>
+                    m.IdUsuario == id ||
+                    (m.IdEmprestimo.HasValue &&
+                     idsEmprestimos.Contains(m.IdEmprestimo.Value))
+                )
+                .ToList();
 
             var resultado = await MontarResultadoAsync(movimentacoes);
 

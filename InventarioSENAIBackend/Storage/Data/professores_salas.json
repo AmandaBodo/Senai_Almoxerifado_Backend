@@ -12,5 +12,40 @@
     "IdSala": 1,
     "EhResponsavelPrincipal": false,
     "DataVinculo": "2026-12-07T17:27:38.9676485-03:00"
+  },
+  {
+    "IdProfessorSala": 3,
+    "IdUsuario": 5,
+    "IdSala": 2,
+    "EhResponsavelPrincipal": true,
+    "DataVinculo": "2026-12-08T11:01:41.878364-03:00"
+  },
+  {
+    "IdProfessorSala": 4,
+    "IdUsuario": 3,
+    "IdSala": 2,
+    "EhResponsavelPrincipal": false,
+    "DataVinculo": "2026-12-08T11:01:51.3090135-03:00"
+  },
+  {
+    "IdProfessorSala": 5,
+    "IdUsuario": 6,
+    "IdSala": 3,
+    "EhResponsavelPrincipal": true,
+    "DataVinculo": "2026-12-08T11:02:57.3058021-03:00"
+  },
+  {
+    "IdProfessorSala": 6,
+    "IdUsuario": 6,
+    "IdSala": 5,
+    "EhResponsavelPrincipal": true,
+    "DataVinculo": "2026-12-08T11:16:08.0735148-03:00"
+  },
+  {
+    "IdProfessorSala": 7,
+    "IdUsuario": 6,
+    "IdSala": 1,
+    "EhResponsavelPrincipal": false,
+    "DataVinculo": "2026-12-08T14:44:37.5167139-03:00"
   }
 ]

@@ -258,5 +258,44 @@
     "Observacoes": "string",
     "Emprestimo": null,
     "UsuarioConferente": null
+  },
+  {
+    "IdDevolucao": 21,
+    "IdEmprestimo": 23,
+    "IdUsuarioConferente": 4,
+    "DataDevolucao": "2026-12-07T16:50:52.4322053-03:00",
+    "QuantidadeBoa": 20,
+    "QuantidadeDanificada": 0,
+    "QuantidadeConsumida": 0,
+    "ComponentesConferidos": true,
+    "Observacoes": "",
+    "Emprestimo": null,
+    "UsuarioConferente": null
+  },
+  {
+    "IdDevolucao": 22,
+    "IdEmprestimo": 30,
+    "IdUsuarioConferente": 4,
+    "DataDevolucao": "2026-12-08T10:53:47.9442266-03:00",
+    "QuantidadeBoa": 1,
+    "QuantidadeDanificada": 0,
+    "QuantidadeConsumida": 0,
+    "ComponentesConferidos": true,
+    "Observacoes": "",
+    "Emprestimo": null,
+    "UsuarioConferente": null
+  },
+  {
+    "IdDevolucao": 23,
+    "IdEmprestimo": 28,
+    "IdUsuarioConferente": 4,
+    "DataDevolucao": "2026-12-08T10:56:26.9301611-03:00",
+    "QuantidadeBoa": 0,
+    "QuantidadeDanificada": 1,
+    "QuantidadeConsumida": 0,
+    "ComponentesConferidos": true,
+    "Observacoes": "",
+    "Emprestimo": null,
+    "UsuarioConferente": null
   }
 ]

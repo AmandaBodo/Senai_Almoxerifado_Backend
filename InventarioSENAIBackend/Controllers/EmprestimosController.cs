@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using InventarioSENAIBackend.Models;
 using InventarioSENAIBackend.Dtos;
@@ -166,6 +167,11 @@ namespace InventarioSENAIBackend.Controllers
                     mensagem = "Uma das salas informadas não existe."
                 });
 
+            var dataPrevista = DateTime.SpecifyKind(
+                request.DataPrevistaDevolucao.Date,
+                DateTimeKind.Unspecified
+            );
+
             var emprestimo = new Emprestimo
             {
                 IdUsuario = request.IdUsuario,
@@ -176,7 +182,7 @@ namespace InventarioSENAIBackend.Controllers
                 QuantidadeDevolvida = 0,
                 QuantidadeConsumida = 0,
                 DataEmprestimo = DateTime.Now,
-                DataPrevistaDevolucao = request.DataPrevistaDevolucao,
+                DataPrevistaDevolucao = dataPrevista,
                 Status = "Ativo"
             };
 
